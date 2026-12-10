@@ -1,16 +1,16 @@
 {% set name = "ligo-raven" %}
-{% set version = "3.2" %}
+{% set version = "4.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 5da733aa93047316863b01bdad8440c5548d30e15b73bdd22d6549e554975e98
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: 3cbd4cc702c22fe1593df94461b37bf7e344a32ef12d9070691d033cb1555596
 
 build:
-  number: 2
+  number: 0
   script: {{ PYTHON }} -m pip install . -vv
   skip: true  # [win or py<38]
 
